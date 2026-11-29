@@ -2,12 +2,20 @@ GEM
   remote: https://rubygems.org/
   specs:
     drb (2.2.3)
+    mini_portile2 (2.8.9)
     minitest (6.0.6)
       drb (~> 2.0)
       prism (~> 1.5)
     oppen (1.0.0)
     prism (1.9.0)
     rake (13.4.2)
+    rake-compiler-dock (1.12.0)
+    rb_sys (0.9.130)
+      rake-compiler-dock (= 1.12.0)
+    ruby_tree_sitter (2.1.1)
+      oppen (~> 1.0)
+      sorbet-runtime
+      zeitwerk
     ruby_tree_sitter (2.1.1-aarch64-linux-gnu)
       oppen (~> 1.0)
       sorbet-runtime
@@ -33,21 +41,26 @@ GEM
       sorbet-runtime
       zeitwerk
     simplecov (1.3.1)
-    sorbet-runtime (0.6.13511)
+    sorbet-runtime (0.6.13729)
+    sqlite3 (2.9.6)
+      mini_portile2 (~> 2.8.0)
     sqlite3 (2.9.6-aarch64-linux-gnu)
     sqlite3 (2.9.6-aarch64-linux-musl)
     sqlite3 (2.9.6-arm64-darwin)
     sqlite3 (2.9.6-x86_64-darwin)
     sqlite3 (2.9.6-x86_64-linux-gnu)
     sqlite3 (2.9.6-x86_64-linux-musl)
-    tree_sitter_language_pack (1.20.0-aarch64-linux)
-      sorbet-runtime (~> 0.5)
-    tree_sitter_language_pack (1.20.0-arm64-darwin)
-      sorbet-runtime (~> 0.5)
-    tree_sitter_language_pack (1.20.0-x86_64-darwin)
-      sorbet-runtime (~> 0.5)
-    tree_sitter_language_pack (1.20.0-x86_64-linux)
-      sorbet-runtime (~> 0.5)
+    tree_sitter_language_pack (1.28.0)
+      rb_sys (>= 0.9.130, < 0.10)
+      sorbet-runtime (~> 0.6)
+    tree_sitter_language_pack (1.28.0-aarch64-linux)
+      sorbet-runtime (~> 0.6)
+    tree_sitter_language_pack (1.28.0-arm64-darwin)
+      sorbet-runtime (~> 0.6)
+    tree_sitter_language_pack (1.28.0-x86_64-darwin)
+      sorbet-runtime (~> 0.6)
+    tree_sitter_language_pack (1.28.0-x86_64-linux)
+      sorbet-runtime (~> 0.6)
     webrick (1.9.2)
     zeitwerk (2.8.2)
 
@@ -67,16 +80,20 @@ DEPENDENCIES
   ruby_tree_sitter (~> 2.1)
   simplecov (~> 1.3)
   sqlite3 (~> 2.9)
-  tree_sitter_language_pack (~> 1.20)
+  tree_sitter_language_pack (~> 1.28)
   webrick (~> 1.9)
 
 CHECKSUMS
   bundler (4.0.11) sha256=5bcec0fb78302e48d02ee46f10ee6e6942be647ba5b44a6d1ddfda9a240ce785
   drb (2.2.3) sha256=0b00d6fdb50995fe4a45dea13663493c841112e4068656854646f418fda13373
+  mini_portile2 (2.8.9) sha256=0cd7c7f824e010c072e33f68bc02d85a00aeb6fce05bb4819c03dfd3c140c289
   minitest (6.0.6) sha256=153ea36d1d987a62942382b61075745042a2b3123b1cd48f4c3675af9cc7d6f1
   oppen (1.0.0) sha256=379bf0b35c5e87c5f4139927721fd6c9f561e344a73ce3f658726a609034ddee
   prism (1.9.0) sha256=7b530c6a9f92c24300014919c9dcbc055bf4cdf51ec30aed099b06cd6674ef85
   rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
+  rake-compiler-dock (1.12.0) sha256=f13205c2738f3d2053afcd03491a9e4541b22a59a0bfc53fc8bc883bd8188023
+  rb_sys (0.9.130) sha256=7d486d99c1da02635515deaf9860fc5aea90bb4ab2589b2deec7fdc7d3548615
+  ruby_tree_sitter (2.1.1) sha256=022c9cd711896032ccc2f21889073f86db5d6045898d3b253d796e006758a4af
   ruby_tree_sitter (2.1.1-aarch64-linux-gnu) sha256=a5d93b676b69b7c0f0421b8a947c41b8c44d7d626b66537d458d066ff8ab8970
   ruby_tree_sitter (2.1.1-aarch64-linux-musl) sha256=a7c7cae91d58ff98ff5ec43ab10798547080dce2fdc0c65b591aea35758278e5
   ruby_tree_sitter (2.1.1-arm64-darwin) sha256=3589d94bd6f960f14a39b225e1e57c8a56ad6150a176ebf8afaa6de08bf1c6f4
@@ -84,17 +101,19 @@ CHECKSUMS
   ruby_tree_sitter (2.1.1-x86_64-linux-gnu) sha256=a3010251d56edaecf1ef7162fbf18204dde1fda853b2e41c19db7a25cd811f7a
   ruby_tree_sitter (2.1.1-x86_64-linux-musl) sha256=e74069896ca6a0a68d6ceea261f02e56c78481b2127eadbf0d84849e7cc236f0
   simplecov (1.3.1) sha256=b326d38e819053499aa2ebe35d544d8bd780eba143a50f48a624b450ad87feec
-  sorbet-runtime (0.6.13511) sha256=657893177bcc55e7b5c55640105de6659dfcb8dc52fd701a6d969468f6043a94
+  sorbet-runtime (0.6.13729) sha256=96938487809ede21e6d5a52a9360243995e3a92d9aa2ce610cc741c795865892
+  sqlite3 (2.9.6) sha256=956fe606956420d04ac7157d3ace620c8caba2135b2e05c76e483493da24d08e
   sqlite3 (2.9.6-aarch64-linux-gnu) sha256=d8b1f7d23efd7abac285775a9566562fc7debfef79d594e3a20354406fb7907c
   sqlite3 (2.9.6-aarch64-linux-musl) sha256=3579e1c98cdc7ff5c3722847bb63ed4e1efb7ff675cb5e1e48ef2d4da5fb3bc9
   sqlite3 (2.9.6-arm64-darwin) sha256=849b5d7f795e60fe25076d62c72dd722beb45b3850b516ad978d60ee848ec15b
   sqlite3 (2.9.6-x86_64-darwin) sha256=b5842fea77781c14da03fa7bc0feb82db03a69e135affcb6f5399cbd2797a5f3
   sqlite3 (2.9.6-x86_64-linux-gnu) sha256=613188ce02f614126ddbc38c5e217ccffd6306d0dcd9adca9764547aa890a634
   sqlite3 (2.9.6-x86_64-linux-musl) sha256=d493b11818a3573387a1d56e1ee8fa00da23a683a7a1cc063e7a0feeed843abf
-  tree_sitter_language_pack (1.20.0-aarch64-linux) sha256=8b43f4c3d18705d4211a5dc0d9281f5e68616c8dd6b323df411b9ee026894f6f
-  tree_sitter_language_pack (1.20.0-arm64-darwin) sha256=b5e6899bedaa750f030a12bfd5db96fe9ed6a0617eee37119c0ffafd49d5baae
-  tree_sitter_language_pack (1.20.0-x86_64-darwin) sha256=8c33f147b46b768a8c333fe8ee3924279feed0c39819232cd92a73f8d34826d6
-  tree_sitter_language_pack (1.20.0-x86_64-linux) sha256=ce5e910a1443afbc770eb6cd18d33b08327fed1ef721f6c9a15e0dfccf7327a4
+  tree_sitter_language_pack (1.28.0) sha256=bc075cb1fe2fe88819d0f3a7d69464b8485e12217312a7b2f341e7d22c12f908
+  tree_sitter_language_pack (1.28.0-aarch64-linux) sha256=ab79f7cdff4a35ce3958026dafe7cd90e48ec786b721f13dec348279b5d8ffa8
+  tree_sitter_language_pack (1.28.0-arm64-darwin) sha256=17c545eb64bed34520d20f90667a64ee6fe3a80272839decd81ca6dfa133a56e
+  tree_sitter_language_pack (1.28.0-x86_64-darwin) sha256=f6b51769450ae83731ddb1da00d57a84ccc9978af613ee1538bdcba03365d768
+  tree_sitter_language_pack (1.28.0-x86_64-linux) sha256=a97fbdb098f8b064989bbce626c025b7b1f177d6978a8c27dcbe050ffe390ca5
   webrick (1.9.2) sha256=beb4a15fc474defed24a3bda4ffd88a490d517c9e4e6118c3edce59e45864131
   zeitwerk (2.8.2) sha256=7212a61311083c604184b1ea2574b9aa05cd14f855a0841c06985cabe9181d12
 
